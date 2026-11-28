@@ -1,27 +1,31 @@
 {
-  "short_name": "Devansh Sharma",
   "name": "Devansh Sharma",
-  "description": "Founder & Creator of VISAR Edge",
+  "short_name": "Devansh Sharma",
+  "description": "Official portfolio of Devansh Sharma (RootDeveloperDS) | Full Stack AI Architect & Creator of VISAR Edge.",
   "icons": [
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
     {
       "src": "/favicon.ico",
       "sizes": "64x64 32x32 24x24 16x16",
       "type": "image/x-icon"
-    },
-    {
-      "src": "/profile.png",
-      "type": "image/png",
-      "sizes": "192x192"
-    },
-    {
-      "src": "/profile.png",
-      "type": "image/png",
-      "sizes": "512x512"
     }
   ],
   "start_url": "/",
-  "background_color": "#0a0a0f",
-  "theme_color": "#0a0a0f",
+  "background_color": "#060B12",
+  "theme_color": "#060B12",
   "display": "standalone",
-  "orientation": "portrait"
+  "orientation": "portrait",
+  "categories": ["technology", "artificial-intelligence", "portfolio"],
+  "prefer_related_applications": false
 }

@@ -177,8 +177,12 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* BRAND COLUMN (4 cols) */}
           <div className="md:col-span-5 space-y-4">
-            <button
-              onClick={() => onNavigate("overview")}
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("overview");
+              }}
               className="flex items-center gap-2.5 group text-left"
               aria-label="Devansh Sharma Home"
             >
@@ -188,13 +192,13 @@ export function Footer({ onNavigate }: FooterProps) {
               </span>
               <div className="flex flex-col">
                 <span className="font-display text-base font-bold tracking-widest text-foreground">
-                  DEVANSH<span className="text-primary">.</span>SHARMA
+                  DEVANSH <span className="text-primary">SHARMA</span>
                 </span>
                 <span className="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
                   Full Stack AI Architect
                 </span>
               </div>
-            </button>
+            </a>
 
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
               {profile.subheadline}
@@ -221,19 +225,26 @@ export function Footer({ onNavigate }: FooterProps) {
               // Navigation
             </h4>
             <ul className="space-y-2 text-sm font-medium">
-              {tabs.map((t) => (
-                <li key={t.id}>
-                  <button
-                    onClick={() => onNavigate(t.id)}
-                    className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors text-xs sm:text-sm group"
-                  >
-                    <span className="font-mono text-[10px] text-primary/60 group-hover:text-primary">
-                      {t.mono}
-                    </span>
-                    <span>{t.label}</span>
-                  </button>
-                </li>
-              ))}
+              {tabs.map((t) => {
+                const href = t.id === "overview" ? "/" : `/${t.id}`;
+                return (
+                  <li key={t.id}>
+                    <a
+                      href={href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(t.id);
+                      }}
+                      className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors text-xs sm:text-sm group"
+                    >
+                      <span className="font-mono text-[10px] text-primary/60 group-hover:text-primary">
+                        {t.mono}
+                      </span>
+                      <span>{t.label}</span>
+                    </a>
+                  </li>
+                );
+              })}
               <li className="pt-1">
                 <a
                   href={profile.resumeUrl}

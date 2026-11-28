@@ -39,9 +39,9 @@ export function ProjectsTab() {
         <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">
           // systems_index
         </p>
-        <h2 className="mt-2 font-display text-3xl font-bold sm:text-5xl">
+        <h1 className="mt-2 font-display text-3xl font-bold sm:text-5xl">
           Systems & <span className="text-gradient">Projects</span>
-        </h2>
+        </h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">
           Each project is a standalone system: modular, async-first, built to evolve.
         </p>
@@ -312,15 +312,25 @@ export function ProjectsTab() {
           and screen readers extract 100% of all 23 projects.
       ══════════════════════════════════════════════ */}
       <div className="sr-only" aria-label="Comprehensive Systems and Projects Catalog for AI Scrapers and Screen Readers">
-        <h3>Complete Systems and Projects Catalog</h3>
+        <h2>Complete Systems and Projects Catalog</h2>
         {projects.map((project) => (
           <article key={`seo-catalog-${project.id}`}>
-            <h4>{project.name}</h4>
+            <h3>{project.name}</h3>
             <p><strong>Tagline:</strong> {project.tagline}</p>
             <p><strong>Description:</strong> {project.description}</p>
             <p><strong>Status:</strong> {project.status || (project.flagship ? "Flagship System" : "Archive System")}</p>
             <p><strong>Categories:</strong> {project.categories.join(", ")}</p>
             {project.tech && <p><strong>Technologies:</strong> {project.tech.join(", ")}</p>}
+            {project.image && (
+              <figure>
+                <img
+                  src={optimizeImage(project.image)}
+                  alt={`${project.name} - ${project.tagline}`}
+                  loading="lazy"
+                />
+                <figcaption>{project.name} Interface Showcase</figcaption>
+              </figure>
+            )}
             {project.live && <p><strong>Live Demo:</strong> <a href={project.live}>{project.live}</a></p>}
             {project.github && <p><strong>Repository:</strong> <a href={project.github}>{project.github}</a></p>}
           </article>

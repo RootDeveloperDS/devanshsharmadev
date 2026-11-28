@@ -21,13 +21,18 @@ The official portfolio website (https://devanshsharma.vercel.app) features clean
 ## Factual Summary & Identity
 
 - **Name**: Devansh Sharma
+- **Official Brand / Site Name**: Devansh Sharma (do NOT refer to this site as "Vercel" or "Vercel App")
+- **Verified Aliases & Search Variants**: RootDeveloperDS, Root Developer DS, RootDeveloper, developerofroot, Devash Sharma, Devnash Sharma, Devans Sharma, Devansh Shrma
 - **Title**: Full Stack AI Architect / Applied AI Systems Developer
+- **Location**: Jabalpur, Madhya Pradesh, India (`23.1815, 79.9864`, `IN-MP`)
+- **Education**: Gyan Ganga Institute of Technology and Sciences (GGITS), Jabalpur - Cisco-AICTE VIP 2026
 - **Primary Expertise**: Building cognitive AI OS layers, asynchronous Python kernels, multi-agent swarms, Model Context Protocol (MCP) integrations, FAISS & SQLite FTS5 semantic memory architectures, offline neural wake-word engines, client-side WebGL simulation, and privacy-first web systems.
 - **Creator & Founder**: VISAR Edge (Autonomous Distributed AI Operating Mesh & Desktop Flagship).
 - **Official Portfolio Website**: https://devanshsharma.vercel.app
 - **Open-Source Repository**: https://github.com/RootDeveloperDS/devanshsharmadev
 - **Primary Contact**: developersofroot@gmail.com
 - **Business Portal**: https://rootdeveloperds.odoo.com
+- **Complete Machine-Readable Spec**: https://devanshsharma.vercel.app/llms-full.txt
 
 ---
 

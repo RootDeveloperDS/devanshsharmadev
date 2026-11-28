@@ -1,44 +1,27 @@
 import { projects, type TabId } from "@/components/portfolio/data";
+import {
+  buildBreadcrumbJsonLd,
+  FAQ_PAGE_JSON_LD,
+  ORGANIZATION_JSON_LD,
+  PERSON_JSON_LD,
+  PROFILE_PAGE_JSON_LD,
+  ROUTE_SEO,
+  SITE_IDENTITY,
+  SITE_KEYWORDS,
+  SITE_NAVIGATION_JSON_LD,
+  SITE_URL,
+  WEBSITE_JSON_LD,
+  type RouteSeoMeta,
+} from "./seo-config";
 
-export interface RouteMeta {
-  title: string;
-  description: string;
-  canonical: string;
-  breadcrumbName: string;
-}
+export { ROUTE_SEO, SITE_IDENTITY, SITE_KEYWORDS };
 
-export const ROUTE_METADATA: Record<TabId, RouteMeta> = {
-  overview: {
-    title: "Devansh Sharma | Applied AI Developer & Founder of VISAR Edge",
-    description:
-      "Devansh Sharma builds AI systems that evolve. Creator of VISAR Edge: autonomous distributed AI operating mesh. Applied AI, intelligent agents, and Python architecture.",
-    canonical: "https://devanshsharma.vercel.app/",
-    breadcrumbName: "Overview",
-  },
-  projects: {
-    title: "Projects | Devansh Sharma - AI Systems & Web Engineering",
-    description:
-      "Explore 23 production AI architectures, desktop flagships, and developer utilities by Devansh Sharma: VISAR Edge, OrbitSpan, Frame My Avatar, FormEase, Git Uncommitted Scanner, NetSage AI, and more.",
-    canonical: "https://devanshsharma.vercel.app/projects",
-    breadcrumbName: "Projects",
-  },
-  experience: {
-    title: "Experience | Devansh Sharma - AI Development & Open Source",
-    description:
-      "Work history and open source contributions by Devansh Sharma: Cisco-AICTE VIP 2026, VISAR Edge development, Python ecosystem tooling, and hackathon achievements.",
-    canonical: "https://devanshsharma.vercel.app/experience",
-    breadcrumbName: "Experience",
-  },
-  terminal: {
-    title: "Terminal | Devansh Sharma - Interactive CLI Portfolio",
-    description:
-      "Interactive terminal interface for Devansh Sharma's portfolio. Run commands to explore projects, skills, contact info, and system status.",
-    canonical: "https://devanshsharma.vercel.app/terminal",
-    breadcrumbName: "Terminal",
-  },
-};
-
-function setOrCreateMeta(selector: string, attribute: "name" | "property", key: string, content: string) {
+function setOrCreateMeta(
+  selector: string,
+  attribute: "name" | "property",
+  key: string,
+  content: string,
+) {
   let element = document.querySelector<HTMLMetaElement>(selector);
   if (!element) {
     element = document.createElement("meta");
@@ -58,114 +41,123 @@ function setOrCreateCanonical(canonicalUrl: string) {
   link.setAttribute("href", canonicalUrl);
 }
 
-function updateBreadcrumbSchema(tab: TabId, meta: RouteMeta) {
-  const SCRIPT_ID = "ld-breadcrumb-schema";
-  let script = document.getElementById(SCRIPT_ID) as HTMLScriptElement | null;
+function upsertJsonLdScript(scriptId: string, payload: unknown) {
+  let script = document.getElementById(scriptId) as HTMLScriptElement | null;
   if (!script) {
     script = document.createElement("script");
-    script.id = SCRIPT_ID;
+    script.id = scriptId;
     script.type = "application/ld+json";
     document.head.appendChild(script);
   }
-
-  const items = [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: "https://devanshsharma.vercel.app/",
-    },
-  ];
-
-  if (tab !== "overview") {
-    items.push({
-      "@type": "ListItem",
-      position: 2,
-      name: meta.breadcrumbName,
-      item: meta.canonical,
-    });
-  }
-
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items,
-  };
-
-  script.textContent = JSON.stringify(schema, null, 2);
+  script.textContent = JSON.stringify(payload);
 }
 
-function updateProjectsCatalogSchema(tab: TabId) {
-  const SCRIPT_ID = "ld-projects-catalog-schema";
-  let script = document.getElementById(SCRIPT_ID) as HTMLScriptElement | null;
+function removeJsonLdScript(scriptId: string) {
+  const existing = document.getElementById(scriptId);
+  if (existing) existing.remove();
+}
 
-  if (tab !== "projects") {
-    if (script) {
-      script.remove();
-    }
-    return;
+export function optimizeProjectImageUrl(url: string | undefined): string | undefined {
+  if (!url) return url;
+  if (url.includes("github.com") && url.includes("/blob/main/")) {
+    return url
+      .replace("https://github.com/", "https://cdn.jsdelivr.net/gh/")
+      .replace("/blob/main/", "@main/")
+      .split("?")[0];
   }
+  return url;
+}
 
-  if (!script) {
-    script = document.createElement("script");
-    script.id = SCRIPT_ID;
-    script.type = "application/ld+json";
-    document.head.appendChild(script);
-  }
+export function buildProjectsCatalogJsonLd() {
+  const items = projects.map((p, idx) => {
+    const optimizedImage = optimizeProjectImageUrl(p.image);
+    return {
+      "@type": "SoftwareApplication",
+      position: idx + 1,
+      name: p.name,
+      headline: p.tagline,
+      description: p.description,
+      applicationCategory: p.categories.join(", "),
+      url: p.live || p.github || `${SITE_URL}/projects`,
+      ...(p.github ? { codeRepository: p.github } : {}),
+      ...(p.tech ? { keywords: p.tech.join(", ") } : {}),
+      ...(optimizedImage
+        ? {
+            image: optimizedImage,
+            screenshot: {
+              "@type": "ImageObject",
+              url: optimizedImage,
+              name: `${p.name} Preview`,
+              caption: `${p.name} - ${p.tagline}`,
+            },
+          }
+        : {}),
+      author: {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#person`,
+        name: SITE_IDENTITY.name,
+        url: SITE_IDENTITY.homeUrl,
+      },
+    };
+  });
 
-  const items = projects.map((p, idx) => ({
-    "@type": "SoftwareApplication",
-    position: idx + 1,
-    name: p.name,
-    headline: p.tagline,
-    description: p.description,
-    applicationCategory: p.categories.join(", "),
-    url: p.live || p.github || "https://devanshsharma.vercel.app/projects",
-    ...(p.github ? { codeRepository: p.github } : {}),
-    ...(p.tech ? { keywords: p.tech.join(", ") } : {}),
-    author: {
-      "@type": "Person",
-      name: "Devansh Sharma",
-      url: "https://devanshsharma.vercel.app/",
-    },
-  }));
-
-  const schema = {
+  return {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Devansh Sharma Software Architectures & Systems Catalog",
     description:
-      "Complete index of production AI architectures, desktop systems, and developer utilities built by Devansh Sharma.",
+      "Complete index of 23 production AI architectures, desktop systems, and developer utilities built by Devansh Sharma.",
+    numberOfItems: items.length,
     itemListElement: items,
   };
+}
 
-  script.textContent = JSON.stringify(schema, null, 2);
+export function buildCoreGraphJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      WEBSITE_JSON_LD,
+      ORGANIZATION_JSON_LD,
+      PROFILE_PAGE_JSON_LD,
+      PERSON_JSON_LD,
+      SITE_NAVIGATION_JSON_LD,
+      FAQ_PAGE_JSON_LD,
+    ],
+  };
 }
 
 export function applyRouteSEO(tab: TabId): void {
-  const meta = ROUTE_METADATA[tab] || ROUTE_METADATA.overview;
+  const meta: RouteSeoMeta = ROUTE_SEO[tab] || ROUTE_SEO.overview;
+  const mergedKeywords = Array.from(new Set([...meta.keywords, ...SITE_KEYWORDS])).join(", ");
 
-  // Title
   document.title = meta.title;
-
-  // Canonical link
   setOrCreateCanonical(meta.canonical);
 
-  // Standard Meta Description
   setOrCreateMeta('meta[name="description"]', "name", "description", meta.description);
+  setOrCreateMeta('meta[name="keywords"]', "name", "keywords", mergedKeywords);
+  setOrCreateMeta('meta[name="thumbnail"]', "name", "thumbnail", meta.ogImage);
 
-  // Open Graph Tags
+  // Open Graph
+  setOrCreateMeta('meta[property="og:type"]', "property", "og:type", "website");
+  setOrCreateMeta('meta[property="og:site_name"]', "property", "og:site_name", SITE_IDENTITY.name);
   setOrCreateMeta('meta[property="og:title"]', "property", "og:title", meta.title);
   setOrCreateMeta('meta[property="og:description"]', "property", "og:description", meta.description);
   setOrCreateMeta('meta[property="og:url"]', "property", "og:url", meta.canonical);
+  setOrCreateMeta('meta[property="og:image"]', "property", "og:image", meta.ogImage);
+  setOrCreateMeta('meta[property="og:image:alt"]', "property", "og:image:alt", meta.ogImageAlt);
 
-  // Twitter Tags
+  // Twitter
   setOrCreateMeta('meta[name="twitter:title"]', "name", "twitter:title", meta.title);
   setOrCreateMeta('meta[name="twitter:description"]', "name", "twitter:description", meta.description);
+  setOrCreateMeta('meta[name="twitter:image"]', "name", "twitter:image", meta.ogImage);
+  setOrCreateMeta('meta[name="twitter:image:alt"]', "name", "twitter:image:alt", meta.ogImageAlt);
 
-  // Structured Data Breadcrumbs
-  updateBreadcrumbSchema(tab, meta);
+  // Structured Data
+  upsertJsonLdScript("ld-breadcrumb-schema", buildBreadcrumbJsonLd(tab));
 
-  // Structured Data Complete Projects Catalog (Injected when on /projects)
-  updateProjectsCatalogSchema(tab);
+  if (tab === "projects") {
+    upsertJsonLdScript("ld-projects-catalog-schema", buildProjectsCatalogJsonLd());
+  } else {
+    removeJsonLdScript("ld-projects-catalog-schema");
+  }
 }

@@ -15,28 +15,37 @@ export function TopNav({ active, onChange, onOpenPalette }: Props) {
     <header className="fixed inset-x-0 top-0 z-40 px-2 sm:px-4">
       <div className="mx-auto mt-2 sm:mt-3 flex max-w-6xl items-center justify-between gap-1 sm:gap-3 rounded-full glass px-2 py-1.5 sm:px-4 sm:py-2">
         {/* Brand */}
-        <button
-          onClick={() => onChange("overview")}
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onChange("overview");
+          }}
           className="flex items-center gap-1.5 sm:gap-2 group shrink-0"
-          aria-label="Devansh Sharma - home"
+          aria-label="Devansh Sharma - Home"
         >
           <span className="relative grid h-7 w-7 sm:h-8 sm:w-8 place-items-center">
             <Hexagon className="absolute h-7 w-7 sm:h-8 sm:w-8 text-primary opacity-90 transition-transform group-hover:rotate-12" />
             <span className="font-display text-[9px] sm:text-[10px] font-bold tracking-wider text-primary">DS</span>
           </span>
           <span className="hidden font-display text-xs sm:text-sm font-semibold tracking-widest text-foreground sm:inline">
-            DEVANSH<span className="text-primary">.</span>SHARMA
+            DEVANSH <span className="text-primary">SHARMA</span>
           </span>
-        </button>
+        </a>
 
         {/* Tabs Navigation */}
-        <nav className="flex items-center gap-0.5 sm:gap-1 rounded-full bg-secondary/40 p-0.5 sm:p-1 shrink-0">
+        <nav aria-label="Primary Navigation" className="flex items-center gap-0.5 sm:gap-1 rounded-full bg-secondary/40 p-0.5 sm:p-1 shrink-0">
           {tabs.map((t) => {
             const isActive = active === t.id;
+            const href = t.id === "overview" ? "/" : `/${t.id}`;
             return (
-              <button
+              <a
                 key={t.id}
-                onClick={() => onChange(t.id)}
+                href={href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onChange(t.id);
+                }}
                 className="relative px-2 py-1 sm:px-3 sm:py-1.5 text-xs font-medium tracking-wide"
                 aria-current={isActive ? "page" : undefined}
               >
@@ -55,7 +64,7 @@ export function TopNav({ active, onChange, onOpenPalette }: Props) {
                   <span className="hidden sm:inline">{t.label}</span>
                   <span className="sm:hidden font-mono text-[11px] px-0.5">{t.mono}</span>
                 </span>
-              </button>
+              </a>
             );
           })}
         </nav>

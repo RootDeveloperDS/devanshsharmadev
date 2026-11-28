@@ -5,6 +5,7 @@ import { profile, socials, socialItems } from "./data";
 import { HeroAvatar } from "./HeroAvatar";
 import type { TabId } from "./data";
 import { sendTelegramNotification } from "@/lib/telegram";
+import { PERSONAL_GALLERY_ASSETS, PORTFOLIO_FAQS } from "@/lib/seo-config";
 
 interface Props {
   onNavigate: (id: TabId) => void;
@@ -52,6 +53,7 @@ export function OverviewTab({ onNavigate }: Props) {
             transition={{ delay: 0.1 }}
             className="font-display text-4xl font-black leading-[1.05] sm:text-6xl lg:text-7xl"
           >
+            <span className="sr-only">Devansh Sharma - Full Stack AI Architect &amp; Creator of VISAR Edge: </span>
             <span className="text-gradient">Building AI Systems</span>
             <br />
             <span className="text-foreground">That Evolve.</span>
@@ -183,6 +185,44 @@ export function OverviewTab({ onNavigate }: Props) {
           </p>
         </aside>
       </motion.div>
+
+      {/* Semantic Crawler Gallery & GEO Entity Summary (Bot Bridge) */}
+      <section aria-label="Devansh Sharma Portfolio Visual Gallery and FAQ" className="sr-only">
+        <h2>Devansh Sharma (RootDeveloperDS) - Identity &amp; Visual Showcase</h2>
+        <p>
+          Devansh Sharma (RootDeveloperDS) is an Applied AI Systems Developer and Full Stack AI Architect based in
+          Jabalpur, Madhya Pradesh, India (GGITS), and the creator of VISAR Edge, OrbitSpan, Frame My Avatar,
+          FormEase, NetSage AI, and Git Uncommitted Scanner.
+        </p>
+        <figure>
+          <img
+            src="/og/home.png"
+            alt="Devansh Sharma - Full Stack AI Architect & Creator of VISAR Edge"
+            width={1200}
+            height={630}
+          />
+          <figcaption>Devansh Sharma Portfolio OpenGraph Card</figcaption>
+        </figure>
+        {PERSONAL_GALLERY_ASSETS.map((asset) => (
+          <figure key={asset.path}>
+            <img
+              src={asset.path}
+              alt={asset.alt}
+              width={asset.width}
+              height={asset.height}
+              loading="lazy"
+            />
+            <figcaption>{asset.caption}</figcaption>
+          </figure>
+        ))}
+        <h3>Frequently Asked Questions</h3>
+        {PORTFOLIO_FAQS.map((faq) => (
+          <article key={faq.question}>
+            <h4>{faq.question}</h4>
+            <p>{faq.answer}</p>
+          </article>
+        ))}
+      </section>
     </section>
   );
 }

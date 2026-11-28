@@ -244,13 +244,13 @@ export function TerminalTab() {
         <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-primary sm:text-xs">
           // node_04 · contact
         </p>
-        <h2 className="mt-2 font-display text-2xl font-bold sm:text-5xl">
+        <h1 className="mt-2 font-display text-2xl font-bold sm:text-5xl">
           {theme === "visar" ? (
             <>Open a <span className="text-gradient">Channel</span>.</>
           ) : (
             <>Let's <span className="text-gradient">talk</span>.</>
           )}
-        </h2>
+        </h1>
         <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
           {theme === "visar"
             ? "Direct line to the operator. Encrypted on intent, open on welcome."

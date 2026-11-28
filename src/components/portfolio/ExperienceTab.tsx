@@ -19,9 +19,9 @@ export function ExperienceTab() {
         <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary">
           // trajectory
         </p>
-        <h2 className="mt-2 font-display text-3xl font-bold sm:text-5xl">
+        <h1 className="mt-2 font-display text-3xl font-bold sm:text-5xl">
           Experience & <span className="text-gradient">Tech Ecosystem</span>
-        </h2>
+        </h1>
       </motion.div>
 
       <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
