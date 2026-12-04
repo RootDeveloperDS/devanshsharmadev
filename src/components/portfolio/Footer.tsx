@@ -56,6 +56,7 @@ function renderSocialIcon(iconName: string, className: string = "h-4 w-4") {
     case "Layers": return <Layers className={className} />;
     case "Sparkles": return <Sparkles className={className} />;
     case "User": return <User className={className} />;
+    case "Terminal": return <Terminal className={className} />;
     default: return <ExternalLink className={className} />;
   }
 }

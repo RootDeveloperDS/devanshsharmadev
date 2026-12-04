@@ -217,11 +217,12 @@ The official portfolio website (https://devanshsharma.vercel.app) features clean
 
 ---
 
-## Verified Social & Technical Network Matrix (18 Profiles)
+## Verified Social & Technical Network Matrix (19 Profiles)
 
 - **Portfolio Source Code**: https://github.com/RootDeveloperDS/devanshsharmadev
 - **GitHub Profile**: https://github.com/RootDeveloperDS
 - **Hugging Face**: https://huggingface.co/RootDeveloperDS
+- **LeetCode**: https://leetcode.com/u/DevanshSharmaDev/
 - **LinkedIn**: https://www.linkedin.com/in/devanshsharma987
 - **Email**: mailto:developersofroot@gmail.com
 - **Business Website**: https://rootdeveloperds.odoo.com

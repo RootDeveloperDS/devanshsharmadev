@@ -1,7 +1,7 @@
 <div align="center">
   <img src="https://cdn.jsdelivr.net/gh/RootDeveloperDS/CDN@main/images/devansh-portfolio/main-dashboard-dark-1.png" alt="Devansh Sharma Portfolio Preview" width="100%" style="border-radius: 12px; margin-bottom: 16px;">
 
-  # Devansh Sharma - Developer Portfolio (v12.9.0)
+  # Devansh Sharma - Developer Portfolio (v12.9.1)
 
   **Full Stack AI Architect & Creator of VISAR Edge**  
   *Modular Cyberpunk & Executive Portfolio Hub built with React, Vite, Framer Motion, and Tailwind CSS.*
@@ -36,7 +36,7 @@ The entire codebase is **100% Open Source** and hosted at:
   - Full-width **100% Open-Source Portfolio Banner** with one-click **Star & Fork** buttons.
   - Brand identity block with dynamic status indicator (`ONLINE • REMOTE • BUILDING VISAR EDGE`).
   - Quick multi-column navigation links and résumé view/download triggers.
-  - Interactive **18-Profile Social Matrix** categorized by network type with hover glow micro-animations.
+  - Interactive **19-Profile Social Matrix** categorized by network type with hover glow micro-animations.
 - **📱 Thin Mobile Screen Optimization (`TopNav.tsx`)**:
   - Fluid padding and gap scaling for narrow viewports (320px-390px mobile screens).
   - Glassmorphic header bar with brand monogram, compact tabs, theme toggle, and mobile-accessible ⌘K trigger.
@@ -47,13 +47,14 @@ The entire codebase is **100% Open Source** and hosted at:
 
 ---
 
-## 🌐 Complete Social & Technical Network (18 Platforms)
+## 🌐 Complete Social & Technical Network (19 Platforms)
 
 | Category | Platform / Profile | URL |
 | :--- | :--- | :--- |
 | **Code & AI** | **Portfolio Source Code** | [RootDeveloperDS/devanshsharmadev](https://github.com/RootDeveloperDS/devanshsharmadev) |
 | **Code & AI** | **GitHub Profile** | [RootDeveloperDS](https://github.com/RootDeveloperDS) |
 | **Code & AI** | **Hugging Face** | [RootDeveloperDS](https://huggingface.co/RootDeveloperDS) |
+| **Code & AI** | **LeetCode** | [DevanshSharmaDev](https://leetcode.com/u/DevanshSharmaDev/) |
 | **Professional** | **LinkedIn** | [devanshsharma987](https://www.linkedin.com/in/devanshsharma987) |
 | **Professional** | **Email** | [developersofroot@gmail.com](mailto:developersofroot@gmail.com) |
 | **Professional** | **Business Site** | [rootdeveloperds.odoo.com](https://rootdeveloperds.odoo.com) |

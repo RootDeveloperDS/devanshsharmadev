@@ -31,6 +31,7 @@ export const socials = {
   telegram: "https://t.me/developerofroot",
   telegramPersonal: "https://t.me/RootDeveloperDS",
   huggingface: "https://huggingface.co/RootDeveloperDS",
+  leetcode: "https://leetcode.com/u/DevanshSharmaDev/",
   devpost: "https://devpost.com/devanshsharma8029",
   devfolio: "https://devfolio.co/@Devansh1Sharma",
   medium: "https://medium.com/@devanshsharma8029",
@@ -78,6 +79,15 @@ export const socialItems: SocialItem[] = [
     href: "https://huggingface.co/RootDeveloperDS",
     iconName: "BrainCircuit",
     description: "AI Models, datasets & neural spaces",
+    featured: true,
+  },
+  {
+    id: "leetcode",
+    name: "LeetCode",
+    category: "Code & AI",
+    href: "https://leetcode.com/u/DevanshSharmaDev/",
+    iconName: "Terminal",
+    description: "Algorithms, DSA & problem solving",
     featured: true,
   },
   {
